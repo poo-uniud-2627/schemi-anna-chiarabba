@@ -1,6 +1,7 @@
 // Ultimate Tris — Programmazione Orientata agli Oggetti e Laboratori, Udine, a.a. 2026-27
 package tris;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -13,20 +14,31 @@ import java.util.List;
  * Gli spazi sono uno solo, nessuno spazio in fondo.
  */
 public class Cronaca implements Spettatore {
-    // scrivete qui i campi che vi servono
+    private final UltimateTris partita;
+    private final List<String> righe = new ArrayList<>();
 
     /** Una cronaca ancora vuota della partita. Per scriverla va aggiunta come spettatore della stessa partita. */
     public Cronaca(UltimateTris partita) {
-        // scrivete qui
+        this.partita = partita;
     }
 
     @Override
     public void mossaFatta(Mossa mossa, Segno segno) {
-        // scrivete qui
+        righe.add(segno + " " + mossa.rigaGrande() + " " + mossa.colonnaGrande()
+                + " " + mossa.riga() + " " + mossa.colonna());
+        if (partita.getVincitore(mossa.rigaGrande(), mossa.colonnaGrande()) != null) {
+            righe.add(segno + " vince il tris piccolo "
+                    + mossa.rigaGrande() + " " + mossa.colonnaGrande());
+        }
+        if (partita.getVincitore() != null) {
+            righe.add(segno + " vince la partita");
+        } else if (partita.isFinita()) {
+            righe.add("Pari");
+        }
     }
 
     /** Le righe scritte fin qui, in una lista nuova: cambiarla non cambia la cronaca. */
     public List<String> getRighe() {
-        return null; // scrivete qui
+        return new ArrayList<>(righe);
     }
 }
